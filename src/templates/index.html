@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Virtual Try-On</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Virtual Try-On System</h1>
+        <form action="/process" method="POST" enctype="multipart/form-data">
+            <label for="imageUpload">Upload Image:</label>
+            <input type="file" id="imageUpload" name="image" accept="image/*" required>
+
+            <label for="regionSelect">Select Region:</label>
+            <select id="regionSelect" name="region" required>
+                <option value="upper">Upper</option>
+                <option value="lower">Lower</option>
+            </select>
+
+            <label for="promptInput">Clothing Prompt:</label>
+            <input type="text" id="promptInput" name="prompt" placeholder="Enter clothing description" required>
+
+            <button type="submit">Try On</button>
+        </form>
+    </div>
+</body>
+</html>
